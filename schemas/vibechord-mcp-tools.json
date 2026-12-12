@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "specVersion": "1.0.0",
+  "provider": "Paxneo LLC",
+  "product": "VibeChord",
+  "tools": [
+    {
+      "name": "create_song",
+      "description": "Create a new structured song blueprint for royalty-free soundtrack generation.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["title", "bpm", "key"],
+        "properties": {
+          "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "bpm": { "type": "number", "minimum": 50, "maximum": 220 },
+          "key": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "durationSeconds": { "type": "number", "minimum": 5, "maximum": 300 },
+          "genre": { "type": "string", "maxLength": 64 },
+          "commercialRights": {
+            "type": "string",
+            "enum": ["royalty-free-original", "internal-draft"]
+          }
+        }
+      }
+    },
+    {
+      "name": "update_song",
+      "description": "Update metadata, tempo, key, or section structure on an existing song blueprint.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["songId"],
+        "properties": {
+          "songId": { "type": "string", "minLength": 1 },
+          "bpm": { "type": "number", "minimum": 50, "maximum": 220 },
+          "key": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "lyrics": { "type": "string", "maxLength": 4000 }
+        }
+      }
+    },
+    {
+      "name": "set_section_melody",
+      "description": "Assign note-level melody events to a named section.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["songId", "section", "notes"],
+        "properties": {
+          "songId": { "type": "string", "minLength": 1 },
+          "section": { "type": "string", "enum": ["intro", "verse", "pre-chorus", "chorus", "bridge", "outro"] },
+          "notes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["midi", "beat", "duration"],
+              "properties": {
+                "midi": { "type": "integer", "minimum": 24, "maximum": 108 },
+                "beat": { "type": "number", "minimum": 0 },
+                "duration": { "type": "number", "minimum": 0.125 }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "get_scale_notes",
+      "description": "Return diatonic notes and chord degrees for a musical key and scale.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["root", "scale"],
+        "properties": {
+          "root": { "type": "string", "enum": ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"] },
+          "scale": { "type": "string", "enum": ["major", "minor", "dorian", "mixolydian", "pentatonic"] }
+        }
+      }
+    },
+    {
+      "name": "suggest_rhymes",
+      "description": "Suggest phonetically or tonally matched rhymes for commercial lyric hooks.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["word", "language"],
+        "properties": {
+          "word": { "type": "string", "minLength": 1, "maxLength": 64 },
+          "language": { "type": "string", "enum": ["en", "vi", "es"] },
+          "maxResults": { "type": "integer", "minimum": 1, "maximum": 50 }
+        }
+      }
+    },
+    {
+      "name": "sing_song",
+      "description": "Synthesize an AI vocal performance using an open-weight diffusion backend (ACE-Step 1.5).",
+      "inputSchema": {
+        "type": "object",
+        "required": ["songId", "voiceStyle", "language"],
+        "properties": {
+          "songId": { "type": "string", "minLength": 1 },
+          "voiceStyle": { "type": "string", "minLength": 1, "maxLength": 64 },
+          "language": { "type": "string", "enum": ["en", "vi", "es"] },
+          "targetLufs": { "type": "number", "minimum": -24, "maximum": -6 }
+        }
+      }
+    },
+    {
+      "name": "export_demo_m4a",
+      "description": "Export a loudness-normalized commercial M4A soundtrack ready for video compositing.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["songId"],
+        "properties": {
+          "songId": { "type": "string", "minLength": 1 },
+          "targetLufs": { "type": "number", "minimum": -24, "maximum": -6 },
+          "includeBeatMarkers": { "type": "boolean" }
+        }
+      }
+    },
+    {
+      "name": "play_ai_vocal",
+      "description": "Audition a synthesized AI vocal stem for QA prior to final campaign export.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["songId", "stemId"],
+        "properties": {
+          "songId": { "type": "string", "minLength": 1 },
+          "stemId": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  ]
+}

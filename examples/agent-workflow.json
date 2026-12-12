@@ -1,0 +1,49 @@
+{
+  "workflow": "15s-commercial-reel-soundtrack",
+  "targetVideoFormat": "9:16-1080x1920-30fps",
+  "steps": [
+    {
+      "tool": "get_scale_notes",
+      "arguments": {
+        "root": "C",
+        "scale": "major"
+      }
+    },
+    {
+      "tool": "create_song",
+      "arguments": {
+        "title": "Summer Drop 15s Hook",
+        "bpm": 122,
+        "key": "C major",
+        "durationSeconds": 15,
+        "genre": "upbeat-pop-electronic",
+        "commercialRights": "royalty-free-original"
+      }
+    },
+    {
+      "tool": "suggest_rhymes",
+      "arguments": {
+        "word": "bright",
+        "language": "en",
+        "maxResults": 8
+      }
+    },
+    {
+      "tool": "sing_song",
+      "arguments": {
+        "songId": "song_demo_001",
+        "voiceStyle": "warm-pop-female",
+        "language": "en",
+        "targetLufs": -14
+      }
+    },
+    {
+      "tool": "export_demo_m4a",
+      "arguments": {
+        "songId": "song_demo_001",
+        "targetLufs": -14,
+        "includeBeatMarkers": true
+      }
+    }
+  ]
+}
